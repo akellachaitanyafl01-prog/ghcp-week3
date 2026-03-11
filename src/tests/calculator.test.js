@@ -165,7 +165,7 @@ describe('Calculator', () => {
     });
 
     test('should throw error for invalid operation', () => {
-      expect(() => calculator.calculate(10, '^', 2)).toThrow('Error: Unknown operation');
+      expect(() => calculator.calculate(10, '~', 2)).toThrow('Error: Unknown operation');
     });
 
     test('should handle all four operations from image', () => {
@@ -173,6 +173,157 @@ describe('Calculator', () => {
       expect(calculator.calculate(10, '-', 4)).toBe(6);
       expect(calculator.calculate(45, '*', 2)).toBe(90);
       expect(calculator.calculate(20, '/', 5)).toBe(4);
+    });
+  });
+
+  describe('Modulo', () => {
+    test('should calculate remainder of division', () => {
+      expect(calculator.modulo(10, 3)).toBe(1);
+    });
+
+    test('should calculate modulo from image example: 5 % 2 = 1', () => {
+      expect(calculator.modulo(5, 2)).toBe(1);
+    });
+
+    test('should handle modulo with negative numbers', () => {
+      expect(calculator.modulo(-10, 3)).toBe(-1);
+    });
+
+    test('should return zero when divisible', () => {
+      expect(calculator.modulo(15, 5)).toBe(0);
+    });
+
+    test('should throw error when dividing by zero', () => {
+      expect(() => calculator.modulo(10, 0)).toThrow('Error: Modulo by zero is not allowed');
+    });
+
+    test('should handle modulo with decimals', () => {
+      expect(calculator.modulo(10.5, 3)).toBeCloseTo(1.5);
+    });
+
+    test('should handle modulo with large numbers', () => {
+      expect(calculator.modulo(100, 7)).toBe(2);
+    });
+
+    test('should handle modulo where divisor is larger than dividend', () => {
+      expect(calculator.modulo(3, 5)).toBe(3);
+    });
+
+    test('should handle negative modulo operations', () => {
+      expect(calculator.modulo(-15, 4)).toBe(-3);
+    });
+  });
+
+  describe('Power/Exponentiation', () => {
+    test('should raise base to positive exponent', () => {
+      expect(calculator.power(2, 8)).toBe(256);
+    });
+
+    test('should raise base to positive exponent from image: 2 ^ 3 = 8', () => {
+      expect(calculator.power(2, 3)).toBe(8);
+    });
+
+    test('should raise base to positive exponent: 3^4 = 81', () => {
+      expect(calculator.power(3, 4)).toBe(81);
+    });
+
+    test('should handle zero exponent', () => {
+      expect(calculator.power(5, 0)).toBe(1);
+    });
+
+    test('should handle zero base with positive exponent', () => {
+      expect(calculator.power(0, 5)).toBe(0);
+    });
+
+    test('should handle negative exponent', () => {
+      expect(calculator.power(2, -2)).toBe(0.25);
+    });
+
+    test('should handle fractional exponent', () => {
+      expect(calculator.power(4, 0.5)).toBe(2);
+    });
+
+    test('should handle negative base with even exponent', () => {
+      expect(calculator.power(-2, 2)).toBe(4);
+    });
+
+    test('should handle negative base with odd exponent', () => {
+      expect(calculator.power(-2, 3)).toBe(-8);
+    });
+
+    test('should handle decimal base and exponent', () => {
+      expect(calculator.power(2.5, 2)).toBe(6.25);
+    });
+
+    test('should handle 10 to various powers', () => {
+      expect(calculator.power(10, 2)).toBe(100);
+      expect(calculator.power(10, 3)).toBe(1000);
+    });
+
+    test('should handle fractional power of 2', () => {
+      expect(calculator.power(2, 0.5)).toBeCloseTo(1.414, 3);
+    });
+  });
+
+  describe('Square Root', () => {
+    test('should calculate square root of positive number', () => {
+      expect(calculator.squareRoot(16)).toBe(4);
+    });
+
+    test('should calculate square root from image example: √16 = 4', () => {
+      expect(calculator.squareRoot(16)).toBe(4);
+    });
+
+    test('should calculate square root of another positive number', () => {
+      expect(calculator.squareRoot(25)).toBe(5);
+    });
+
+    test('should calculate square root of 2', () => {
+      expect(calculator.squareRoot(2)).toBeCloseTo(1.414, 3);
+    });
+
+    test('should calculate square root of 9', () => {
+      expect(calculator.squareRoot(9)).toBe(3);
+    });
+
+    test('should return zero for zero', () => {
+      expect(calculator.squareRoot(0)).toBe(0);
+    });
+
+    test('should handle decimal input', () => {
+      expect(calculator.squareRoot(6.25)).toBe(2.5);
+    });
+
+    test('should throw error for negative numbers', () => {
+      expect(() => calculator.squareRoot(-4)).toThrow('Error: Cannot calculate square root of a negative number');
+    });
+
+    test('should throw error for negative numbers with different values', () => {
+      expect(() => calculator.squareRoot(-16)).toThrow('Error: Cannot calculate square root of a negative number');
+      expect(() => calculator.squareRoot(-1)).toThrow('Error: Cannot calculate square root of a negative number');
+    });
+
+    test('should handle square root of 1', () => {
+      expect(calculator.squareRoot(1)).toBe(1);
+    });
+
+    test('should handle square root of perfect squares', () => {
+      expect(calculator.squareRoot(4)).toBe(2);
+      expect(calculator.squareRoot(36)).toBe(6);
+      expect(calculator.squareRoot(49)).toBe(7);
+      expect(calculator.squareRoot(64)).toBe(8);
+      expect(calculator.squareRoot(81)).toBe(9);
+      expect(calculator.squareRoot(100)).toBe(10);
+    });
+
+    test('should handle square root of decimals', () => {
+      expect(calculator.squareRoot(0.25)).toBe(0.5);
+      expect(calculator.squareRoot(0.01)).toBe(0.1);
+    });
+
+    test('should handle square root of large numbers', () => {
+      expect(calculator.squareRoot(10000)).toBe(100);
+      expect(calculator.squareRoot(1000000)).toBe(1000);
     });
   });
 

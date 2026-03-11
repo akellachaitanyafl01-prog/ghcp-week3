@@ -8,6 +8,9 @@
  * - Subtraction (-)
  * - Multiplication (*)
  * - Division (/)
+ * - Modulo (%)
+ * - Exponentiation (^ or **)
+ * - Square Root (sqrt)
  * 
  * Usage: node calculator.js <number1> <operation> <number2>
  * Example: node calculator.js 10 + 5
@@ -59,9 +62,46 @@ class Calculator {
   }
 
   /**
+   * Modulo operation
+   * @param {number} a Dividend
+   * @param {number} b Divisor
+   * @returns {number} Remainder of a divided by b
+   * @throws {Error} If divisor is zero
+   */
+  modulo(a, b) {
+    if (b === 0) {
+      throw new Error('Error: Modulo by zero is not allowed');
+    }
+    return a % b;
+  }
+
+  /**
+   * Exponentiation operation
+   * @param {number} base The base number
+   * @param {number} exponent The exponent
+   * @returns {number} Base raised to the exponent
+   */
+  power(base, exponent) {
+    return Math.pow(base, exponent);
+  }
+
+  /**
+   * Square root operation
+   * @param {number} n The number to find the square root of
+   * @returns {number} The square root of n
+   * @throws {Error} If n is negative
+   */
+  squareRoot(n) {
+    if (n < 0) {
+      throw new Error('Error: Cannot calculate square root of a negative number');
+    }
+    return Math.sqrt(n);
+  }
+
+  /**
    * Performs calculation based on the operation
    * @param {number} num1 First operand
-   * @param {string} operation The operation to perform (+, -, *, /)
+   * @param {string} operation The operation to perform (+, -, *, /, %, ^, sqrt)
    * @param {number} num2 Second operand
    * @returns {number} Result of the calculation
    */
@@ -75,8 +115,13 @@ class Calculator {
         return this.multiply(num1, num2);
       case '/':
         return this.divide(num1, num2);
+      case '%':
+        return this.modulo(num1, num2);
+      case '^':
+      case '**':
+        return this.power(num1, num2);
       default:
-        throw new Error(`Error: Unknown operation '${operation}'. Supported operations: +, -, *, /`);
+        throw new Error(`Error: Unknown operation '${operation}'. Supported operations: +, -, *, /, %, ^, sqrt`);
     }
   }
 }
